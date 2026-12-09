@@ -1,0 +1,19 @@
+name: Update Digital Job Board
+
+on:
+  repository_dispatch:
+    types: [update-job-board]
+
+permissions:
+  contents: read
+
+jobs:
+  test-connection:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm connection
+        env:
+          TEST_MESSAGE: ${{ github.event.client_payload.test }}
+        run: |
+          echo "Power Automate connection received."
+          echo "$TEST_MESSAGE"
